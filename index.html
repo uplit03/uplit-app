@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPLIT — AI Integration, ML &amp; Agentic Engineering Studio</title>
+<meta name="description" content="UPLIT is an AI-first engineering studio: AI-integrated apps, generative web experiences, ML models, and agentic systems — backed by production-grade fullstack engineering.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="brand">
+      <img src="assets/uplit-mark.png" alt="UPLIT" class="brand-mark">
+      <span class="brand-mark-fallback">U</span>
+      <span class="brand-name">UP<span class="accent">L</span>I<span class="accent">T</span></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#work">Work</a>
+      <a href="#contact" class="nav-cta">Start a project</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-ribbon" aria-hidden="true">
+      <svg viewBox="0 0 1160 620" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="60%">
+            <stop offset="0%" stop-color="#5b9aff"/>
+            <stop offset="55%" stop-color="#0d6bff"/>
+            <stop offset="100%" stop-color="#0450c9"/>
+          </linearGradient>
+        </defs>
+        <path class="ribbon-path ribbon-draw" pathLength="1000" stroke="url(#ribbonGrad)" opacity="0.55"
+          d="M -40 420 C 200 360, 340 480, 560 400 C 780 320, 860 200, 1120 140"/>
+        <path class="ribbon-path ribbon-draw r2" pathLength="1000" stroke="url(#ribbonGrad)" opacity="0.3"
+          d="M -40 500 C 220 470, 380 560, 600 490 C 820 420, 900 300, 1200 260"/>
+      </svg>
+    </div>
+
+    <div class="hero-copy">
+      <span class="status-pill" data-reveal><span class="status-dot"></span>Open to new projects</span>
+      <span class="eyebrow" data-reveal>AI Integration &amp; Engineering Studio · Hyderabad, India</span>
+      <h1 data-reveal>We build <span class="type-target" id="typeTarget"></span><span class="cursor">|</span></h1>
+      <p class="lead" data-reveal>UPLIT is an AI-first engineering studio. AI integration, generative web experiences, ML models, and agentic systems come first — backed by fullstack engineering (Angular, React, Node) solid enough to ship and maintain long after launch.</p>
+      <div class="hero-actions" data-reveal>
+        <a href="mailto:uplitinfratech@gmail.com?subject=Project%20inquiry%20via%20UPLIT%20site" class="btn-primary">Start a project</a>
+        <a href="#services" class="btn-ghost">See what we build ↓</a>
+      </div>
+      <div class="hero-stack" data-reveal>
+        <span class="stack-tag primary">Agentic AI</span>
+        <span class="stack-tag primary">LLM Integration</span>
+        <span class="stack-tag primary">Generative UI</span>
+        <span class="stack-tag primary">ML Models</span>
+        <span class="stack-tag secondary">Angular</span>
+        <span class="stack-tag secondary">React</span>
+        <span class="stack-tag secondary">Node.js</span>
+      </div>
+    </div>
+
+    <div class="hero-mark" data-reveal>
+      <img src="assets/uplit-mark.png" alt="UPLIT logo mark" style="width:min(260px,80%);">
+      <span class="hero-wordmark">Uplit</span>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services wrap" id="services">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">What we take on</span>
+      <h2>Pick a project type</h2>
+      <p class="muted">Every engagement is scoped and quoted individually — AI work leads, solid engineering carries it.</p>
+    </div>
+
+    <div class="service-tabs" id="serviceTabs" data-reveal>
+      <button class="service-tab active" data-service="aiapps">AI-Integrated Apps</button>
+      <button class="service-tab" data-service="genweb">Generative Web</button>
+      <button class="service-tab" data-service="mlmodels">ML Models</button>
+      <button class="service-tab" data-service="agentic">Agentic AI</button>
+    </div>
+
+    <div class="service-panel" id="servicePanel" data-reveal>
+      <div class="panel-copy">
+        <h3 id="panelTitle"></h3>
+        <p id="panelDesc"></p>
+        <ul class="panel-list" id="panelList"></ul>
+        <div class="panel-tags" id="panelTags"></div>
+      </div>
+      <div class="panel-visual">
+        <div class="code-chrome"><span></span><span></span><span></span></div>
+        <pre id="codeBlock" class="code-block"></pre>
+      </div>
+    </div>
+
+    <div class="secondary-strip" data-reveal>
+      <span class="secondary-label">Also — the fullstack foundation</span>
+      <p>Angular, React, TypeScript, Node.js, REST &amp; WebSocket APIs — the production engineering that makes everything above reliable, fast, and maintainable long after we hand it over.</p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process wrap" id="process">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">How a project runs</span>
+      <h2>Four steps, start to handover</h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-step" data-reveal style="transition-delay:.05s">
+        <span class="step-num">01</span>
+        <h4>Scope call</h4>
+        <p>A short call to understand what you're building — an AI feature, an agent, or a full product — your timeline, and what "done" looks like. No proposal decks.</p>
+      </div>
+      <div class="process-step" data-reveal style="transition-delay:.15s">
+        <span class="step-num">02</span>
+        <h4>Fixed-scope quote</h4>
+        <p>A written quote with milestones and a timeline before any code — or model — gets built. No hourly surprises.</p>
+      </div>
+      <div class="process-step" data-reveal style="transition-delay:.25s">
+        <span class="step-num">03</span>
+        <h4>Build in the open</h4>
+        <p>Work happens in a shared repo with regular check-ins, including how any AI or ML pieces are evaluated — you can see progress without asking for a status update.</p>
+      </div>
+      <div class="process-step" data-reveal style="transition-delay:.35s">
+        <span class="step-num">04</span>
+        <h4>Handover</h4>
+        <p>Clean code, documentation, and a walkthrough — including how any AI integrations or models are configured. You own everything, no dependency on us to keep it running.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK / CREDIBILITY -->
+  <section class="work wrap" id="work">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Background</span>
+      <h2>Built by engineers who ship, not just demo.</h2>
+    </div>
+    <div class="work-grid">
+      <div class="work-card" data-reveal>
+        <span class="eyebrow accent">Enterprise</span>
+        <h4>ePOS platform (Tech Mahindra)</h4>
+        <p>Hands-on experience building interfaces for an enterprise point-of-sale system — dense, data-heavy UI that has to work correctly every time. The same rigor carries over to AI features that touch real data.</p>
+      </div>
+      <div class="work-card" data-reveal style="transition-delay:.1s">
+        <span class="eyebrow accent">Ed-tech · AI</span>
+        <h4>Live tutoring marketplace</h4>
+        <p>Real-time AI speech translation is the core feature of this live-class platform — frontend built for low-latency AI interaction, not just static content.</p>
+      </div>
+      <div class="work-card" data-reveal style="transition-delay:.2s">
+        <span class="eyebrow accent">Engineering foundation</span>
+        <h4>Angular 17 standalone builds</h4>
+        <p>The fullstack layer AI features get built on top of: modern, standalone-component architecture, built for teams that need to move fast without breaking things.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band wrap" id="contact">
+    <h2 data-reveal>Tell us what you're building.</h2>
+    <p class="muted" data-reveal>AI feature, ML model, agent, or the product around it — send a note with a rough idea of scope and timeline. We reply within a day.</p>
+    <a href="mailto:uplitinfratech@gmail.com?subject=Project%20inquiry%20via%20UPLIT%20site" class="btn-primary large" data-reveal>uplitinfratech@gmail.com</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="brand">
+      <img src="assets/uplit-mark.png" alt="UPLIT" class="brand-mark">
+      <span class="brand-mark-fallback">U</span>
+      <span class="brand-name">UP<span class="accent">L</span>I<span class="accent">T</span></span>
+    </div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#work">Work</a>
+      <a href="mailto:uplitinfratech@gmail.com">uplitinfratech@gmail.com</a>
+    </div>
+    <span class="muted small">© 2026 UPLIT · AI integration &amp; engineering studio, Hyderabad</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
