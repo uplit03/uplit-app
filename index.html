@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UPLIT — AI Integration, ML &amp; Agentic Engineering Studio</title>
-<meta name="description" content="UPLIT is an AI-first engineering studio: AI-integrated apps, generative web experiences, ML models, and agentic systems — backed by production-grade fullstack engineering.">
+<meta name="description" content="UPLIT is an AI-first engineering studio: generative AI with tools, agentic AI, ML models, and AI in web — backed by production-grade fullstack engineering.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,8 @@
       <a href="#services">Services</a>
       <a href="#process">Process</a>
       <a href="#work">Work</a>
-      <a href="#contact" class="nav-cta">Start a project</a>
+      <a href="#" id="navContactLink">Contact Us</a>
+      <a href="#" class="nav-cta" id="navDemoBtn">Request a Demo</a>
     </div>
     <button class="nav-toggle" id="navToggle" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -36,29 +37,13 @@
 
   <!-- HERO -->
   <section class="hero wrap">
-    <div class="hero-ribbon" aria-hidden="true">
-      <svg viewBox="0 0 1160 620" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="60%">
-            <stop offset="0%" stop-color="#5b9aff"/>
-            <stop offset="55%" stop-color="#0d6bff"/>
-            <stop offset="100%" stop-color="#0450c9"/>
-          </linearGradient>
-        </defs>
-        <path class="ribbon-path ribbon-draw" pathLength="1000" stroke="url(#ribbonGrad)" opacity="0.55"
-          d="M -40 420 C 200 360, 340 480, 560 400 C 780 320, 860 200, 1120 140"/>
-        <path class="ribbon-path ribbon-draw r2" pathLength="1000" stroke="url(#ribbonGrad)" opacity="0.3"
-          d="M -40 500 C 220 470, 380 560, 600 490 C 820 420, 900 300, 1200 260"/>
-      </svg>
-    </div>
-
     <div class="hero-copy">
       <span class="status-pill" data-reveal><span class="status-dot"></span>Open to new projects</span>
       <span class="eyebrow" data-reveal>AI Integration &amp; Engineering Studio · Hyderabad, India</span>
       <h1 data-reveal>We build <span class="type-target" id="typeTarget"></span><span class="cursor">|</span></h1>
-      <p class="lead" data-reveal>UPLIT is an AI-first engineering studio. AI integration, generative web experiences, ML models, and agentic systems come first — backed by fullstack engineering (Angular, React, Node) solid enough to ship and maintain long after launch.</p>
+      <p class="lead" data-reveal>UPLIT is an AI-first engineering studio. Generative AI with tools, agentic AI, ML models, and AI in web come first — backed by fullstack engineering (Angular, React, Node) solid enough to ship and maintain long after launch.</p>
       <div class="hero-actions" data-reveal>
-        <a href="mailto:uplitinfratech@gmail.com?subject=Project%20inquiry%20via%20UPLIT%20site" class="btn-primary">Start a project</a>
+        <a href="#" class="btn-primary" id="heroDemoBtn">Request a Demo</a>
         <a href="#services" class="btn-ghost">See what we build ↓</a>
       </div>
       <div class="hero-stack" data-reveal>
@@ -73,8 +58,44 @@
     </div>
 
     <div class="hero-mark" data-reveal>
-      <img src="assets/uplit-mark.png" alt="UPLIT logo mark" style="width:min(260px,80%);">
-      <span class="hero-wordmark">Uplit</span>
+      <div class="orbit-system" id="orbitSystem">
+        <div class="orbit-glow" aria-hidden="true"></div>
+
+        <svg class="orbit-rings" viewBox="0 0 340 340" aria-hidden="true">
+          <circle cx="170" cy="170" r="150" fill="none" stroke="rgba(13,107,255,0.18)" stroke-width="1"/>
+          <circle cx="170" cy="170" r="150" fill="none" stroke="#0d6bff" stroke-width="2" stroke-linecap="round" stroke-dasharray="40 900" opacity="0.7"/>
+          <circle cx="320" cy="170" r="3.5" fill="#0d6bff"/>
+          <circle cx="300" cy="95" r="2.5" fill="#5b9aff" opacity="0.85"/>
+          <circle cx="245" cy="42" r="2" fill="#0d6bff" opacity="0.6"/>
+          <circle cx="170" cy="20" r="3" fill="#5b9aff"/>
+          <circle cx="96" cy="42" r="2" fill="#0d6bff" opacity="0.7"/>
+          <circle cx="42" cy="96" r="2.5" fill="#5b9aff" opacity="0.6"/>
+          <circle cx="20" cy="170" r="3" fill="#0d6bff" opacity="0.8"/>
+          <circle cx="42" cy="245" r="2" fill="#5b9aff" opacity="0.65"/>
+          <circle cx="96" cy="300" r="2.5" fill="#0d6bff" opacity="0.6"/>
+          <circle cx="170" cy="320" r="3" fill="#5b9aff" opacity="0.85"/>
+          <circle cx="245" cy="300" r="2" fill="#0d6bff" opacity="0.6"/>
+          <circle cx="300" cy="245" r="2.5" fill="#5b9aff" opacity="0.7"/>
+        </svg>
+
+        <svg class="orbit-rings ring-2" viewBox="0 0 340 340" aria-hidden="true">
+          <circle cx="170" cy="170" r="108" fill="none" stroke="rgba(13,107,255,0.15)" stroke-width="1" stroke-dasharray="2 7"/>
+          <circle cx="278" cy="170" r="2.5" fill="#0450c9" opacity="0.7"/>
+          <circle cx="170" cy="62" r="2" fill="#0d6bff" opacity="0.6"/>
+          <circle cx="62" cy="170" r="2.5" fill="#5b9aff" opacity="0.65"/>
+          <circle cx="170" cy="278" r="2" fill="#0450c9" opacity="0.7"/>
+        </svg>
+
+        <div class="orbit-logo">
+          <img src="assets/uplit-mark.png" alt="UPLIT logo mark">
+        </div>
+
+        <span class="orbit-label label-1">AI Agents</span>
+        <span class="orbit-label label-2">LLM Integration</span>
+        <span class="orbit-label label-3">Generative UI</span>
+        <span class="orbit-label label-4">ML Models</span>
+      </div>
+      <span class="hero-wordmark">Build · Integrate · Deploy</span>
     </div>
   </section>
 
@@ -87,10 +108,10 @@
     </div>
 
     <div class="service-tabs" id="serviceTabs" data-reveal>
-      <button class="service-tab active" data-service="aiapps">AI-Integrated Apps</button>
-      <button class="service-tab" data-service="genweb">Generative Web</button>
-      <button class="service-tab" data-service="mlmodels">ML Models</button>
+      <button class="service-tab active" data-service="genai_tools">Generative AI with Tools</button>
       <button class="service-tab" data-service="agentic">Agentic AI</button>
+      <button class="service-tab" data-service="mlmodels">ML Models</button>
+      <button class="service-tab" data-service="ai_web">AI in Web</button>
     </div>
 
     <div class="service-panel" id="servicePanel" data-reveal>
@@ -150,19 +171,19 @@
     </div>
     <div class="work-grid">
       <div class="work-card" data-reveal>
-        <span class="eyebrow accent">Enterprise</span>
-        <h4>ePOS platform (Tech Mahindra)</h4>
-        <p>Hands-on experience building interfaces for an enterprise point-of-sale system — dense, data-heavy UI that has to work correctly every time. The same rigor carries over to AI features that touch real data.</p>
+        <span class="eyebrow accent">Railway Safety</span>
+        <h4>Fog Pilot Assistance System (FogPASS)</h4>
+        <p>GPS-based railway safety system provides real-time visual and voice alerts for upcoming signals, level crossings and other critical landmarks, helping loco pilots navigate safely through dense fog.</p>
       </div>
       <div class="work-card" data-reveal style="transition-delay:.1s">
-        <span class="eyebrow accent">Ed-tech · AI</span>
-        <h4>Live tutoring marketplace</h4>
-        <p>Real-time AI speech translation is the core feature of this live-class platform — frontend built for low-latency AI interaction, not just static content.</p>
+        <span class="eyebrow accent">Enterprise</span>
+        <h4>Enterprise HR Management Application</h4>
+        <p>Streamlines HR, payroll, employee, lead and project management through one scalable platform, built for efficient workforce operations and customizable business workflows.</p>
       </div>
       <div class="work-card" data-reveal style="transition-delay:.2s">
-        <span class="eyebrow accent">Engineering foundation</span>
-        <h4>Angular 17 standalone builds</h4>
-        <p>The fullstack layer AI features get built on top of: modern, standalone-component architecture, built for teams that need to move fast without breaking things.</p>
+        <span class="eyebrow accent">Engineering Foundation</span>
+        <h4>School ERP Automation Solution</h4>
+        <p>Streamlines student, fee, academic and attendance management with real-time tracking and parent-student access, built for efficient and connected education operations.</p>
       </div>
     </div>
   </section>
@@ -171,7 +192,8 @@
   <section class="cta-band wrap" id="contact">
     <h2 data-reveal>Tell us what you're building.</h2>
     <p class="muted" data-reveal>AI feature, ML model, agent, or the product around it — send a note with a rough idea of scope and timeline. We reply within a day.</p>
-    <a href="mailto:uplitinfratech@gmail.com?subject=Project%20inquiry%20via%20UPLIT%20site" class="btn-primary large" data-reveal>uplitinfratech@gmail.com</a>
+    <a href="#" class="btn-primary large" id="ctaDemoBtn" data-reveal>Request a Demo</a>
+    <a href="mailto:uplitinfratech@gmail.com?subject=Project%20inquiry%20via%20UPLIT%20site" class="muted small cta-alt-link" data-reveal>or email us directly</a>
   </section>
 
 </main>
@@ -192,6 +214,36 @@
     <span class="muted small">© 2026 UPLIT · AI integration &amp; engineering studio, Hyderabad</span>
   </div>
 </footer>
+
+<!-- CONTACT / DEMO MODAL -->
+<div class="modal-overlay" id="contactModalOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close">&times;</button>
+    <h3 id="modalTitle">Let's talk</h3>
+    <p class="muted">Tell us a bit about what you're building — we reply within a day.</p>
+    <form id="contactForm">
+      <label>Name
+        <input type="text" name="name" required>
+      </label>
+      <label>Email
+        <input type="email" name="email" required>
+      </label>
+      <label>What do you need?
+        <select name="interest">
+          <option>Generative AI with Tools</option>
+          <option>Agentic AI</option>
+          <option>ML Models</option>
+          <option>AI in Web</option>
+          <option>Not sure yet</option>
+        </select>
+      </label>
+      <label>Message
+        <textarea name="message" rows="4" required></textarea>
+      </label>
+      <button type="submit" class="btn-primary">Send message</button>
+    </form>
+  </div>
+</div>
 
 <script src="js/main.js"></script>
 </body>

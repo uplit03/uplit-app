@@ -1,7 +1,8 @@
 /* =================================================================
    UPLIT — main.js
-   Sections: (1) hero typing effect  (2) service tab switcher + data
+   (1) hero typing effect  (2) service tab switcher + data
    (3) scroll reveal  (4) mobile nav  (5) header scroll state
+   (6) logo fallback  (7) contact/demo modal
    ================================================================= */
 
 /* ---------- 1. Hero typing effect ---------- */
@@ -32,45 +33,43 @@ typeLoop();
 
 /* ---------- 2. Services data + tab switcher ---------- */
 const services = {
-  aiapps: {
-    title: "AI-Integrated Apps",
-    desc: "AI woven into real products — copilots, in-app assistants, and intelligent automation layered into dashboards and customer-facing apps you already run.",
+  genai_tools: {
+    title: "Generative AI with Tools",
+    desc: "Generation backed by real tools — live data lookups, API calls, and retrieval — so answers aren't limited to what the model already knows.",
     list: [
-      "LLM-powered chat, search &amp; assistants",
-      "AI features embedded in existing products",
+      "LLM-powered chat, search &amp; content generation",
+      "Function &amp; tool calling for live data",
       "Retrieval-augmented generation (RAG)",
       "Integration with leading LLM providers"
     ],
-    tags: ["LLM APIs", "RAG", "Vector Search", "Streaming UI"],
+    tags: ["LLM APIs", "Function Calling", "RAG", "Vector Search"],
     code:
-`<span class="tok-com">// stream an AI response into the UI</span>
-<span class="tok-kw">const</span> res = <span class="tok-kw">await</span> fetch(<span class="tok-str">"/api/ai/respond"</span>, {
-  method: <span class="tok-str">"POST"</span>,
-  body: <span class="tok-fn">JSON.stringify</span>({ prompt, context })
+`<span class="tok-com">// generation with tool access</span>
+<span class="tok-kw">const</span> res = <span class="tok-kw">await</span> client.<span class="tok-fn">generate</span>({
+  prompt,
+  tools: [searchTool, calcTool]
 });
-<span class="tok-kw">const</span> reader = res.body.getReader();
-<span class="tok-kw">for await</span> (<span class="tok-kw">const</span> chunk <span class="tok-kw">of</span> reader) {
-  ui.<span class="tok-fn">append</span>(chunk);
+<span class="tok-kw">if</span> (res.tool_call) {
+  <span class="tok-kw">const</span> result = <span class="tok-kw">await</span> <span class="tok-fn">run</span>(res.tool_call);
+  <span class="tok-kw">return</span> continueWith(result);
 }`
   },
-  genweb: {
-    title: "Generative Web Experiences",
-    desc: "Websites and web apps that use generative AI in the product itself — dynamic copy, personalized content, and pages that adapt to who's looking at them.",
+  agentic: {
+    title: "Agentic AI Systems",
+    desc: "Multi-step AI agents that don't just answer — they act: chaining tools, making decisions, and carrying a workflow through to done.",
     list: [
-      "AI-generated &amp; personalized page content",
-      "Dynamic, data-driven landing experiences",
-      "AI-assisted design-to-code workflows",
-      "Fast React / Next.js or framework-free builds"
+      "Task-executing agents, not just chatbots",
+      "Tool use, function calling &amp; orchestration",
+      "Multi-agent workflows for complex tasks",
+      "Human-in-the-loop guardrails where it matters"
     ],
-    tags: ["Generative AI", "Personalization", "Next.js", "Edge Functions"],
+    tags: ["Agent Orchestration", "Tool Use", "Workflow Automation"],
     code:
-`<span class="tok-com">// personalize hero copy per visitor</span>
-<span class="tok-kw">export async function</span> <span class="tok-fn">getHeroCopy</span>(visitor) {
-  <span class="tok-kw">const</span> { text } = <span class="tok-kw">await</span> generate({
-    model: <span class="tok-str">"gpt-mini"</span>,
-    input: buildPrompt(visitor)
-  });
-  <span class="tok-kw">return</span> text;
+`<span class="tok-com">// simplified agent loop</span>
+<span class="tok-kw">while</span> (!task.done) {
+  <span class="tok-kw">const</span> step = <span class="tok-kw">await</span> agent.<span class="tok-fn">plan</span>(task);
+  <span class="tok-kw">const</span> result = <span class="tok-kw">await</span> tools.<span class="tok-fn">run</span>(step);
+  task.<span class="tok-fn">update</span>(result);
 }`
   },
   mlmodels: {
@@ -91,22 +90,24 @@ const services = {
     y = model.predict(x)
     <span class="tok-kw">return</span> {<span class="tok-str">"result"</span>: y.tolist()}`
   },
-  agentic: {
-    title: "Agentic AI Systems",
-    desc: "Multi-step AI agents that don't just answer — they act: chaining tools, making decisions, and carrying a workflow through to done.",
+  ai_web: {
+    title: "AI in Web",
+    desc: "AI built directly into websites and web apps — personalized content, embedded assistants, and interfaces that respond to who's looking at them.",
     list: [
-      "Task-executing agents, not just chatbots",
-      "Tool use, function calling &amp; orchestration",
-      "Multi-agent workflows for complex tasks",
-      "Human-in-the-loop guardrails where it matters"
+      "AI features embedded in existing web products",
+      "AI-generated &amp; personalized page content",
+      "In-app copilots &amp; assistants",
+      "Fast React / Next.js or framework-free builds"
     ],
-    tags: ["Agent Orchestration", "Tool Use", "Workflow Automation"],
+    tags: ["Generative AI", "Personalization", "Next.js", "Streaming UI"],
     code:
-`<span class="tok-com">// simplified agent loop</span>
-<span class="tok-kw">while</span> (!task.done) {
-  <span class="tok-kw">const</span> step = <span class="tok-kw">await</span> agent.<span class="tok-fn">plan</span>(task);
-  <span class="tok-kw">const</span> result = <span class="tok-kw">await</span> tools.<span class="tok-fn">run</span>(step);
-  task.<span class="tok-fn">update</span>(result);
+`<span class="tok-com">// personalize hero copy per visitor</span>
+<span class="tok-kw">export async function</span> <span class="tok-fn">getHeroCopy</span>(visitor) {
+  <span class="tok-kw">const</span> { text } = <span class="tok-kw">await</span> generate({
+    model: <span class="tok-str">"gpt-mini"</span>,
+    input: buildPrompt(visitor)
+  });
+  <span class="tok-kw">return</span> text;
 }`
   }
 };
@@ -198,3 +199,81 @@ document.querySelectorAll('.brand-mark').forEach(img => {
     }
   }, { once: true });
 });
+
+/* ---------- 7. Contact / Demo modal ---------- */
+const modalOverlay = document.getElementById('contactModalOverlay');
+const modalClose = document.getElementById('modalClose');
+const contactForm = document.getElementById('contactForm');
+const demoTriggers = [
+  document.getElementById('navDemoBtn'),
+  document.getElementById('heroDemoBtn'),
+  document.getElementById('ctaDemoBtn'),
+  document.getElementById('navContactLink')
+].filter(Boolean);
+
+function openContactModal(e) {
+  if (e) e.preventDefault();
+  if (!modalOverlay) return;
+  modalOverlay.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+  const firstField = contactForm ? contactForm.querySelector('input,select,textarea') : null;
+  if (firstField) firstField.focus();
+}
+function closeContactModal() {
+  if (!modalOverlay) return;
+  modalOverlay.classList.remove('is-open');
+  document.body.style.overflow = '';
+}
+
+demoTriggers.forEach(btn => btn.addEventListener('click', openContactModal));
+if (modalClose) modalClose.addEventListener('click', closeContactModal);
+if (modalOverlay) {
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) closeContactModal();
+  });
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modalOverlay && modalOverlay.classList.contains('is-open')) closeContactModal();
+});
+
+if (contactForm) {
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(contactForm).entries());
+
+    /* -----------------------------------------------------------------
+       No backend yet, so this falls back to a pre-filled mailto for now.
+       Once there's an API, swap this block for something like:
+
+       await fetch('/api/contact', {
+         method: 'POST',
+         headers: { 'Content-Type': 'application/json' },
+         body: JSON.stringify(data)
+       });
+
+       The rest of the form (validation, data collection, open/close,
+       reset) stays the same either way.
+       ----------------------------------------------------------------- */
+    const subject = encodeURIComponent(`Project inquiry via UPLIT site — ${data.interest || 'General'}`);
+    const body = encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\nInterested in: ${data.interest}\n\n${data.message}`);
+    window.location.href = `mailto:uplitinfratech@gmail.com?subject=${subject}&body=${body}`;
+
+    closeContactModal();
+    contactForm.reset();
+  });
+}
+
+/* ---------- 8. Orbit system parallax (desktop pointer only) ---------- */
+const orbitSystem = document.getElementById('orbitSystem');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+if (orbitSystem && hasFinePointer && !prefersReducedMotion) {
+  document.addEventListener('mousemove', (e) => {
+    const rect = orbitSystem.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = (e.clientX - cx) / rect.width;
+    const dy = (e.clientY - cy) / rect.height;
+    orbitSystem.style.transform = `translate(${dx * 12}px, ${dy * 12}px)`;
+  }, { passive: true });
+}
